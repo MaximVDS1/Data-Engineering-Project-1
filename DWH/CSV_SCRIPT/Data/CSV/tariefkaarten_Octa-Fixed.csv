@@ -1,0 +1,3 @@
+Supplier,ContractType,SingleMeterFixed,DualMeterDayFixed,DualMeterNightFixed,ExclusiveNightMeterFixed,SingleMeterVariableMeterFactor,SingleMeterVariableBalancingCost,DualMeterDayVariableMeterFactor,DualMeterDayVariableBalancingCost,DualMeterNightVariableMeterFactor,DualMeterNightVariableBalancingCost,ExclusiveNightMeterVariableMeterFactor,ExclusiveNightMeterVariableBalancingCost,DynamicMeterCost,DynamicBalancingCost,SingleMeterInjectionMeterFactor,SingleMeterInjectionBalancingCost,DualMeterDayInjectionMeterFactor,DualMeterDayInjectionBalancingCost,DualMeterNightInjectionMeterFactor,DualMeterNightInjectionBalancingCost,AdministrativeCosts,WKK,GreenElectricity,Month,Year
+Octa,Vast,,,,,,,,,,,,,,,,,,,,,65,,,3,2025
+Octa,Vast,,,,,,,,,,,,,,,,,,,,,65,,,4,2025

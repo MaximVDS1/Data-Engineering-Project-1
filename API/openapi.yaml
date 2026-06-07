@@ -1,0 +1,84 @@
+openapi: 3.0.0
+info:
+  title: Digitale Meter Web API
+  version: 1.0.0
+  description: API voor het ontsluiten van verbruiks-, zonuren- en Belpex-data
+paths:
+  /verbruik-injectie:
+    get:
+      summary: Haalt verbruik en injectie op
+      parameters:
+        - in: query
+          name: eanid
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: maand
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{2}$'
+            example: '05'
+            description: Maand als twee cijfers (bv. '05'); het jaar 2022 wordt automatisch toegevoegd.
+      responses:
+        '200':
+          description: Succesvolle respons
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  verbruik:
+                    type: number
+                  injectie:
+                    type: number
+        '404':
+          description: Geen data gevonden
+
+  /zonuren:
+    get:
+      summary: Haalt gemiddeld aantal zonuren op voor een meetstation
+      parameters:
+        - in: query
+          name: stationid
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Succesvolle respons
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gem_zonuren:
+                    type: number
+        '404':
+          description: Geen data gevonden
+
+  /belpex:
+    post:
+      summary: Voegt een Belpex-waarde toe voor een bepaald tijdstip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [soort, timestamp, waarde]
+              properties:
+                soort:
+                  type: string
+                  enum: [BelpexPrice, Belpex_RLP_MPrice]
+                timestamp:
+                  type: string
+                  format: date-time
+                waarde:
+                  type: number
+      responses:
+        '201':
+          description: Belpex toegevoegd
+        '400':
+          description: Foute invoer (bijv. ongeldige soort)
